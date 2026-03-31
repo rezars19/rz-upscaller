@@ -8,6 +8,16 @@ build/
 *.spec
 *.egg
 
+# Bundled engines (too large for git — distributed via installer/auto-download)
+realesrgan-engine/
+ffmpeg/
+*.pyo
+*.egg-info/
+dist/
+build/
+*.spec
+*.egg
+
 # Virtual environment
 venv/
 env/
