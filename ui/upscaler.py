@@ -530,7 +530,10 @@ class UpscalerMixin:
         tree_frame.grid_columnconfigure(0, weight=1)
 
         # Configure Treeview style matching the dark neon theme
+        # IMPORTANT: Must use 'clam' theme — it's the only ttk theme on Windows
+        # that properly respects fieldbackground (default theme ignores it → white bg)
         style = ttk.Style()
+        style.theme_use("clam")
         style.configure("Upscaler.Treeview",
             background=COLORS["bg_dark"],
             foreground=COLORS["text_primary"],
@@ -538,6 +541,9 @@ class UpscalerMixin:
             rowheight=32,
             font=("Segoe UI", 10),
             borderwidth=0,
+            bordercolor=COLORS["border"],
+            lightcolor=COLORS["bg_dark"],
+            darkcolor=COLORS["bg_dark"],
         )
         style.configure("Upscaler.Treeview.Heading",
             background=COLORS["table_header"],
@@ -545,6 +551,7 @@ class UpscalerMixin:
             font=("Segoe UI", 10, "bold"),
             borderwidth=0,
             relief="flat",
+            bordercolor=COLORS["border"],
         )
         style.map("Upscaler.Treeview",
             background=[("selected", COLORS["accent_blue"])],
@@ -552,6 +559,18 @@ class UpscalerMixin:
         )
         style.map("Upscaler.Treeview.Heading",
             background=[("active", COLORS["bg_card_hover"])],
+        )
+        # Dark scrollbar to match the theme
+        style.configure("Vertical.TScrollbar",
+            background=COLORS["bg_card"],
+            troughcolor=COLORS["bg_darkest"],
+            bordercolor=COLORS["bg_darkest"],
+            arrowcolor=COLORS["text_muted"],
+            lightcolor=COLORS["bg_card"],
+            darkcolor=COLORS["bg_card"],
+        )
+        style.map("Vertical.TScrollbar",
+            background=[("active", COLORS["accent_blue"]), ("pressed", COLORS["neon_blue"])],
         )
 
         cols = ("type", "filename", "size", "status", "progress", "detail")
